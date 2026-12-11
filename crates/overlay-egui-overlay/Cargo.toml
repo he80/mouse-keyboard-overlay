@@ -1,0 +1,9 @@
+[package]
+name = "overlay-egui-overlay"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+overlay-core = { path = "../overlay-core" }
+overlay-render = { path = "../overlay-render" }
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }

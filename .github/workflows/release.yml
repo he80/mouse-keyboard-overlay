@@ -1,0 +1,62 @@
+name: Build Cross-Platform Releases
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Tests
+        run: cargo test --workspace
+      - name: Package Windows Portable Zip
+        shell: pwsh
+        run: .\scripts\package-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KeyPulseStudio-win64
+          path: dist/KeyPulseStudio-win64.zip
+
+  build-macos:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-14
+            arch: arm64
+          - runner: macos-13
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Tests
+        run: cargo test --workspace
+      - name: Package macOS App Bundle
+        run: bash scripts/package-macos.sh ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KeyPulseStudio-macos-${{ matrix.arch }}
+          path: dist/KeyPulseStudio-macos-${{ matrix.arch }}.tar.gz
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux GUI Build Deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libgtk-3-dev
+      - name: Run Tests
+        run: cargo test --workspace
+      - name: Package Linux Tarball
+        run: bash scripts/package-linux.sh x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KeyPulseStudio-linux-x86_64
+          path: dist/KeyPulseStudio-linux-x86_64.tar.gz

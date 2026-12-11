@@ -1,0 +1,19 @@
+# Rust build artifacts
+/target/
+*.pdb
+*.log
+
+# Packaged release bundles (upload to GitHub Releases instead of git tree)
+/dist/
+
+# Local user runtime settings & personal presets
+config.json
+config.local.json
+config.json.tmp.*
+/presets/
+
+# OS & IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

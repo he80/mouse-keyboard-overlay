@@ -1,0 +1,18 @@
+{
+  "id": "classic-mouse",
+  "name": "Classic Mouse Sprites",
+  "mode": "state_sprites",
+  "aspect_ratio": 1.0,
+  "sprites": {
+    "idle": null,
+    "lmb": "mouse_lmb.png",
+    "rmb": "mouse_rmb.png",
+    "mmb": "mouse_mmb.png",
+    "lmb_rmb": "mouse_lmb_rmb.png",
+    "lmb_mmb": "mouse_lmb_mmb.png",
+    "mmb_rmb": "mouse_mmb_rmb.png",
+    "lmb_mmb_rmb": "mouse_lmb_mmb_rmb.png",
+    "scroll_up": "mouse_scroll_up.png",
+    "scroll_down": "mouse_scroll_down.png"
+  }
+}

@@ -1,0 +1,7 @@
+[package]
+name = "overlay-render"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+overlay-core = { path = "../overlay-core" }

@@ -1,0 +1,10 @@
+[package]
+name = "overlay-platform-linux"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+overlay-core = { path = "../overlay-core" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+overlay-egui-overlay = { path = "../overlay-egui-overlay" }

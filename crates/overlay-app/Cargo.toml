@@ -1,0 +1,22 @@
+[package]
+name = "overlay-app"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "keypulse-overlay"
+path = "src/main.rs"
+
+[dependencies]
+overlay-core = { path = "../overlay-core" }
+overlay-render = { path = "../overlay-render" }
+overlay-studio = { path = "../overlay-studio" }
+
+[target.'cfg(windows)'.dependencies]
+overlay-platform-win = { path = "../overlay-platform-win" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+overlay-platform-mac = { path = "../overlay-platform-mac" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+overlay-platform-linux = { path = "../overlay-platform-linux" }

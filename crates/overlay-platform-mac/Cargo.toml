@@ -1,0 +1,10 @@
+[package]
+name = "overlay-platform-mac"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+overlay-core = { path = "../overlay-core" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+overlay-egui-overlay = { path = "../overlay-egui-overlay" }
